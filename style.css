@@ -1,0 +1,373 @@
+
+/* =========================================
+   BIRTHDAY WONDERLAND — STYLE.CSS
+   Pastel • Coquette • Responsive
+========================================= */
+
+:root {
+  --dusty-berry: #C995AE;
+  --welcome-blush: #D9B5C8;
+  --light-plum: #B49AAF;
+  --seal-pink: #D58DAA;
+  --rose-flap: #B994A0;
+  --soft-lavender: #B79ACF;
+  --deep-lavender: #9472B7;
+  --lavender-blush: #B88DBF;
+  --pale-lilac: #B9A0D1;
+  --pastel-pink: #E39AB8;
+  --pale-pink: #D49AB8;
+  --raspberry: #DC829F;
+  --soft-rose: #C98796;
+  --sage: #EFF7EC;
+  --sage-border: #D8E9D2;
+  --plum-text: #755F7D;
+  --rose-brown: #7D404A;
+  --soft-white: #E8E1E5;
+}
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--plum-text);
+  background: var(--welcome-blush);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* GENERAL SCREEN */
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 70px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 8vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+}
+
+p {
+  line-height: 1.8;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  max-width: 620px;
+  margin: 20px auto;
+  font-size: 1.08rem;
+}
+
+/* WELCOME */
+
+.welcome-screen {
+  background:
+    radial-gradient(circle at 20% 20%, #E8C9D9 0, transparent 30%),
+    radial-gradient(circle at 80% 80%, #CBA6BE 0, transparent 35%),
+    var(--dusty-berry);
+  color: #FFF8FC;
+}
+
+.welcome-screen h1 {
+  text-shadow: 0 4px 18px #875C7650;
+}
+
+.envelope-wrapper {
+  margin: 45px 0 25px;
+  perspective: 900px;
+}
+
+.envelope {
+  width: min(280px, 75vw);
+  height: 175px;
+  border: 2px solid #F8E6EF;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #E8BFD2, #C995AE);
+  box-shadow: 0 18px 35px #754A6250;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #7D404A;
+  cursor: pointer;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.envelope:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: 0 24px 40px #754A6255;
+}
+
+.envelope-heart {
+  font-size: 3.2rem;
+}
+
+.envelope-label {
+  letter-spacing: 2px;
+}
+
+.welcome-message {
+  max-width: 450px;
+  margin: 10px auto;
+}
+
+/* BUTTONS */
+
+.primary-button {
+  border: 1px solid #FFF0F7;
+  border-radius: 50px;
+  padding: 15px 28px;
+  margin: 22px 8px;
+  background: linear-gradient(135deg, #E39AB8, #D58DAA);
+  color: #603D52;
+  box-shadow: 0 8px 20px #78556B25;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #78556B35;
+}
+
+.primary-button:active {
+  transform: scale(0.97);
+}
+
+/* BIRTHDAY NOTE */
+
+.message-screen {
+  background:
+    radial-gradient(circle at top left, #EADCF2, transparent 45%),
+    linear-gradient(135deg, #B79ACF, #9472B7);
+  color: #FFF9FF;
+}
+
+.message-card {
+  width: min(760px, 100%);
+  padding: clamp(28px, 6vw, 65px);
+  border: 1px solid #FFFFFF90;
+  border-radius: 28px;
+  background: #FFFFFF25;
+  box-shadow: 0 20px 55px #5E477A30;
+  backdrop-filter: blur(8px);
+}
+
+.message-card p:not(.eyebrow) {
+  margin: 22px 0;
+}
+
+/* CHAPTER ONE */
+
+.chapter-screen {
+  background: linear-gradient(180deg, #F4EAF8, #E8D8F0, #F9EEF4);
+  color: var(--plum-text);
+}
+
+.chapter-screen > h2 {
+  color: var(--deep-lavender);
+}
+
+.memory-grid {
+  width: min(1050px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 45px auto 20px;
+}
+
+.memory-card {
+  position: relative;
+  padding: 35px 25px;
+  border: 1px solid var(--sage-border);
+  border-radius: 24px;
+  background: var(--sage);
+  box-shadow: 0 12px 30px #86718A15;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.memory-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 35px #86718A25;
+}
+
+.memory-card h3 {
+  margin: 15px 0;
+  font-size: 1.45rem;
+  color: var(--rose-brown);
+}
+
+.memory-card p {
+  font-size: 0.98rem;
+}
+
+.card-decoration {
+  display: block;
+  font-size: 2.5rem;
+  color: var(--soft-rose);
+}
+
+.scroll-hint {
+  margin-top: 35px;
+  color: var(--soft-rose);
+  letter-spacing: 2px;
+}
+
+/* FLOATING DECOR */
+
+.floating-decor {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.floating-decor span {
+  position: absolute;
+  bottom: -60px;
+  color: #FFFFFF80;
+  font-size: 1.8rem;
+  animation: float-up 12s linear infinite;
+}
+
+.floating-decor span:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floating-decor span:nth-child(2) {
+  left: 30%;
+  animation-delay: 3s;
+}
+
+.floating-decor span:nth-child(3) {
+  left: 55%;
+  animation-delay: 6s;
+}
+
+.floating-decor span:nth-child(4) {
+  left: 75%;
+  animation-delay: 2s;
+}
+
+.floating-decor span:nth-child(5) {
+  left: 90%;
+  animation-delay: 8s;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  85% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-115vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px 15px;
+  text-align: center;
+  background: #F8EFF5;
+  color: var(--plum-text);
+  font-size: 0.9rem;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .screen {
+    padding: 55px 20px;
+  }
+
+  .memory-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    gap: 18px;
+  }
+
+  .memory-card {
+    padding: 28px 22px;
+  }
+
+  .message-card {
+    padding: 30px 22px;
+  }
+
+  .primary-button {
+    max-width: 100%;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  }
