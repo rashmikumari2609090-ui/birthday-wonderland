@@ -371,3 +371,127 @@ footer {
     transition-duration: 0.01ms !important;
   }
   }
+/* =========================================
+   ORIGINAL BIRTHDAY LETTER PAGE
+========================================= */
+
+.letter-page {
+  min-height: 100vh;
+  padding: 45px 18px;
+  background:
+    radial-gradient(circle at top left, #EADCF2, transparent 40%),
+    radial-gradient(circle at bottom right, #F4DCE8, transparent 40%),
+    linear-gradient(135deg, #F8EEF7, #E8D8F0, #F9E6EE);
+  color: #755F7D;
+}
+
+.letter-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.letter-card {
+  position: relative;
+  padding: clamp(25px, 6vw, 75px);
+  border: 1px solid #E6C9D9;
+  border-radius: 28px;
+  background: rgba(255, 250, 252, 0.96);
+  box-shadow:
+    0 20px 60px rgba(148, 114, 183, 0.18),
+    inset 0 0 35px rgba(227, 154, 184, 0.08);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.letter-card::before {
+  content: "♡";
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  color: #D58DAA;
+  font-size: 1.8rem;
+  opacity: 0.7;
+}
+
+.letter-card::after {
+  content: "♡";
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  color: #B79ACF;
+  font-size: 1.8rem;
+  opacity: 0.7;
+}
+
+.letter-card h1 {
+  margin: 15px auto 25px;
+  color: #9472B7;
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+  line-height: 1.5;
+}
+
+.letter-card p {
+  margin: 25px 0;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 2;
+  text-align: left;
+}
+
+.letter-top-decoration,
+.letter-bottom-decoration {
+  margin: 15px 0;
+  font-size: clamp(1.1rem, 4vw, 1.7rem);
+  letter-spacing: 4px;
+}
+
+.letter-divider {
+  margin: 30px 0;
+  color: #C995AE;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+}
+
+.letter-card .letter-closing {
+  margin-top: 35px;
+  color: #9472B7;
+  font-style: italic;
+  font-weight: bold;
+}
+
+.letter-card .primary-button {
+  display: inline-block;
+  margin-top: 30px;
+}
+
+.letter-page footer {
+  margin: 25px -18px -45px;
+  background: transparent;
+}
+
+/* MOBILE LETTER LAYOUT */
+
+@media (max-width: 600px) {
+  .letter-page {
+    padding: 22px 12px;
+  }
+
+  .letter-card {
+    padding: 35px 22px;
+    border-radius: 20px;
+  }
+
+  .letter-card p {
+    line-height: 1.85;
+  }
+
+  .letter-divider {
+    margin: 22px 0;
+  }
+
+  .letter-page footer {
+    margin: 25px 0 0;
+  }
+}
