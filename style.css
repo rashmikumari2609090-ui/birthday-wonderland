@@ -1,365 +1,605 @@
-
-/* =========================================
-   BIRTHDAY WONDERLAND — STYLE.CSS
-   Pastel • Coquette • Responsive
-========================================= */
+/* ===================================
+   BIRTHDAY WONDERLAND
+   PART 1 — COLOUR VARIABLES
+   =================================== */
 
 :root {
-  --dusty-berry: #C995AE;
-  --welcome-blush: #D9B5C8;
-  --light-plum: #B49AAF;
-  --seal-pink: #D58DAA;
-  --rose-flap: #B994A0;
-  --soft-lavender: #B79ACF;
-  --deep-lavender: #9472B7;
-  --lavender-blush: #B88DBF;
-  --pale-lilac: #B9A0D1;
-  --pastel-pink: #E39AB8;
-  --pale-pink: #D49AB8;
-  --raspberry: #DC829F;
-  --soft-rose: #C98796;
-  --sage: #EFF7EC;
-  --sage-border: #D8E9D2;
+  --soft-white: #FFFDFC;
+  --champagne: #C5A46D;
+
   --plum-text: #755F7D;
-  --rose-brown: #7D404A;
-  --soft-white: #E8E1E5;
+  --rose-text: #7D404A;
+
+  /* WELCOME — LAVENDER */
+  --welcome-bg: #81709D;
+  --welcome-panel: #F1EAF7;
+  --welcome-border: #C8B6D8;
+  --welcome-heading: #644B78;
+  --welcome-text: #65566D;
+  --welcome-button: #755F7D;
+
+  /* ENVELOPE — ROSE BLUSH */
+  --envelope-bg: #DDA8B9;
+  --envelope-panel: #FFF0F3;
+  --envelope-border: #E7B9C9;
+  --envelope-heading: #854C66;
+  --envelope-text: #775766;
+  --envelope-button: #B86E8A;
+
+  /* BIRTHDAY — PERIWINKLE */
+  --birthday-bg: #8299B8;
+  --birthday-panel: #EEF3FA;
+  --birthday-border: #C3D0E2;
+  --birthday-heading: #526D94;
+  --birthday-text: #58677B;
+  --birthday-button: #627FA5;
+
+  /* SECRET LETTER — SAGE */
+  --letter-bg: #A6AD91;
+  --letter-panel: #F8F5EC;
+  --letter-border: #D3D9C5;
+  --letter-heading: #66765B;
+  --letter-text: #655E50;
+  --letter-button: #78866B;
+
+  /* SHARED DESIGN */
+  --shadow: 0 14px 36px rgba(55, 35, 55, 0.10);
+  --radius-large: 26px;
+  --transition: 700ms ease;
 }
 
-/* RESET */
+/* ===================================
+   PART 2 — COMMON PAGE BACKGROUNDS
+   =================================== */
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--plum-text);
-  background: var(--welcome-blush);
-  overflow-x: hidden;
-}
-
-button {
-  font: inherit;
-}
-
-button:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 4px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-/* GENERAL SCREEN */
-
-.screen {
+.wonderland-page {
   min-height: 100vh;
   width: 100%;
-  padding: 70px 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  box-sizing: border-box;
   position: relative;
-}
-
-h1,
-h2,
-h3 {
-  font-weight: normal;
-  line-height: 1.35;
-}
-
-h1 {
-  font-size: clamp(2.3rem, 8vw, 4.5rem);
-}
-
-h2 {
-  font-size: clamp(2rem, 6vw, 3.2rem);
-}
-
-p {
-  line-height: 1.8;
-}
-
-.eyebrow {
-  font-size: 0.85rem;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-
-.subtitle {
-  max-width: 620px;
-  margin: 20px auto;
-  font-size: 1.08rem;
-}
-
-/* WELCOME */
-
-.welcome-screen {
-  background:
-    radial-gradient(circle at 20% 20%, #E8C9D9 0, transparent 30%),
-    radial-gradient(circle at 80% 80%, #CBA6BE 0, transparent 35%),
-    var(--dusty-berry);
-  color: #FFF8FC;
-}
-
-.welcome-screen h1 {
-  text-shadow: 0 4px 18px #875C7650;
-}
-
-.envelope-wrapper {
-  margin: 45px 0 25px;
-  perspective: 900px;
-}
-
-.envelope {
-  width: min(280px, 75vw);
-  height: 175px;
-  border: 2px solid #F8E6EF;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #E8BFD2, #C995AE);
-  box-shadow: 0 18px 35px #754A6250;
+  overflow: hidden;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  color: #7D404A;
+  padding: 28px 18px;
+  transition: background var(--transition);
+}
+
+/* WELCOME — DUSTY LAVENDER */
+
+.page--welcome {
+  background:
+    radial-gradient(circle at 15% 15%,
+      rgba(255,255,255,0.20), transparent 28%),
+    radial-gradient(circle at 85% 85%,
+      rgba(230,215,245,0.18), transparent 30%),
+    var(--welcome-bg);
+}
+
+/* ENVELOPE — BLUSH ROSE */
+
+.page--envelope {
+  background:
+    radial-gradient(circle at 12% 20%,
+      rgba(255,255,255,0.28), transparent 26%),
+    radial-gradient(circle at 88% 80%,
+      rgba(190,105,135,0.14), transparent 30%),
+    var(--envelope-bg);
+}
+
+/* BIRTHDAY — MUTED PERIWINKLE */
+
+.page--birthday {
+  background:
+    radial-gradient(circle at 15% 15%,
+      rgba(255,255,255,0.22), transparent 28%),
+    radial-gradient(circle at 85% 85%,
+      rgba(195,210,240,0.22), transparent 30%),
+    var(--birthday-bg);
+}
+
+/* SECRET LETTER — SOFT SAGE */
+
+.page--letter {
+  background:
+    radial-gradient(circle at 12% 15%,
+      rgba(255,255,255,0.25), transparent 28%),
+    radial-gradient(circle at 88% 85%,
+      rgba(220,225,200,0.20), transparent 30%),
+    var(--letter-bg);
+}
+
+/* ===================================
+   PART 3 — WELCOME PAGE
+   =================================== */
+
+.page--welcome {
+  color: var(--welcome-text);
+}
+
+/* Welcome heading */
+
+.page--welcome h1 {
+  color: var(--welcome-heading);
+  letter-spacing: 0.5px;
+}
+
+/* Welcome decorative details */
+
+.page--welcome .welcome-decoration {
+  color: #B49AAF;
+  opacity: 0.75;
+}
+
+/* Soft ornamental glow */
+
+.page--welcome::before {
+  content: "✧";
+  position: absolute;
+  top: 7%;
+  left: 8%;
+  font-size: 42px;
+  color: #E8DDF2;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.page--welcome::after {
+  content: "❀";
+  position: absolute;
+  bottom: 7%;
+  right: 8%;
+  font-size: 45px;
+  color: #D8C5E5;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* ===================================
+   PART 4 — ENVELOPE REVEAL PAGE
+   =================================== */
+
+.page--envelope {
+  color: var(--envelope-text);
+}
+
+.page--envelope h1,
+.page--envelope h2 {
+  color: var(--envelope-heading);
+}
+
+/* Soft romantic decorative accents */
+
+.page--envelope::before {
+  content: "♡";
+  position: absolute;
+  top: 8%;
+  right: 9%;
+  font-size: 44px;
+  color: #FFF0F5;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.page--envelope::after {
+  content: "✿";
+  position: absolute;
+  bottom: 8%;
+  left: 9%;
+  font-size: 42px;
+  color: #F6D5DF;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* ===================================
+   PART 5 — BIRTHDAY GREETING PAGE
+   =================================== */
+
+.page--birthday {
+  color: var(--birthday-text);
+}
+
+.page--birthday h1,
+.page--birthday h2 {
+  color: var(--birthday-heading);
+}
+
+/* Birthday decorative accents */
+
+.page--birthday::before {
+  content: "✦";
+  position: absolute;
+  top: 7%;
+  left: 9%;
+  font-size: 42px;
+  color: #F4F6FF;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.page--birthday::after {
+  content: "🎂";
+  position: absolute;
+  bottom: 6%;
+  right: 8%;
+  font-size: 38px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* ===================================
+   PART 6 — SECRET LETTER PAGE
+   =================================== */
+
+.page--letter {
+  color: var(--letter-text);
+}
+
+.page--letter h1,
+.page--letter h2 {
+  color: var(--letter-heading);
+}
+
+/* Gentle letter-page ornaments */
+
+.page--letter::before {
+  content: "❀";
+  position: absolute;
+  top: 7%;
+  right: 8%;
+  font-size: 44px;
+  color: #E9E5D8;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.page--letter::after {
+  content: "♡";
+  position: absolute;
+  bottom: 7%;
+  left: 8%;
+  font-size: 40px;
+  color: #E3DCCB;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* ===================================
+   PART 7 — INNER PANELS AND BORDERS
+   =================================== */
+
+.wonderland-panel {
+  width: min(100%, 680px);
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  padding: 38px 30px;
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+/* Individual page panels */
+
+.page--welcome .wonderland-panel {
+  background: var(--welcome-panel);
+  border: 1px solid var(--welcome-border);
+}
+
+.page--envelope .wonderland-panel {
+  background: var(--envelope-panel);
+  border: 1px solid var(--envelope-border);
+}
+
+.page--birthday .wonderland-panel {
+  background: var(--birthday-panel);
+  border: 1px solid var(--birthday-border);
+}
+
+.page--letter .wonderland-panel {
+  background: var(--letter-panel);
+  border: 1px solid var(--letter-border);
+}
+
+/* Delicate inset frame */
+
+.wonderland-panel::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(190, 160, 180, 0.25);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+/* ===================================
+   PART 8 — TYPOGRAPHY AND BUTTONS
+   =================================== */
+
+.wonderland-panel h1,
+.wonderland-panel h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wonderland-panel p {
+  line-height: 1.9;
+  margin: 14px 0;
+}
+
+/* Buttons */
+
+.wonderland-panel button {
+  border: none;
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.35s, box-shadow 0.35s;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    filter 250ms ease;
+  box-shadow: 0 6px 16px rgba(70, 45, 70, 0.12);
 }
 
-.envelope:hover {
-  transform: translateY(-8px) rotate(-1deg);
-  box-shadow: 0 24px 40px #754A6255;
+/* Welcome button */
+
+.page--welcome button {
+  background: var(--welcome-button);
+  color: white;
 }
 
-.envelope-heart {
-  font-size: 3.2rem;
+/* Envelope button */
+
+.page--envelope button {
+  background: var(--envelope-button);
+  color: white;
 }
 
-.envelope-label {
-  letter-spacing: 2px;
+/* Birthday button */
+
+.page--birthday button {
+  background: var(--birthday-button);
+  color: white;
 }
 
-.welcome-message {
-  max-width: 450px;
-  margin: 10px auto;
+/* Letter button */
+
+.page--letter button {
+  background: var(--letter-button);
+  color: white;
 }
 
-/* BUTTONS */
+/* Gentle hover effect */
 
-.primary-button {
-  border: 1px solid #FFF0F7;
-  border-radius: 50px;
-  padding: 15px 28px;
-  margin: 22px 8px;
-  background: linear-gradient(135deg, #E39AB8, #D58DAA);
-  color: #603D52;
-  box-shadow: 0 8px 20px #78556B25;
-  cursor: pointer;
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.primary-button:hover {
+.wonderland-panel button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 25px #78556B35;
+  filter: brightness(1.05);
+  box-shadow: 0 10px 22px rgba(70, 45, 70, 0.16);
 }
 
-.primary-button:active {
+.wonderland-panel button:active {
   transform: scale(0.97);
 }
 
-/* BIRTHDAY NOTE */
+/* ===================================
+   PART 9 — ENVELOPE DESIGN
+   =================================== */
 
-.message-screen {
-  background:
-    radial-gradient(circle at top left, #EADCF2, transparent 45%),
-    linear-gradient(135deg, #B79ACF, #9472B7);
-  color: #FFF9FF;
+.envelope {
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 1.5 / 1;
+  margin: 28px auto;
+  background: #E9B9C9;
+  border-radius: 12px;
+  box-shadow: 0 12px 25px rgba(100, 55, 75, 0.15);
+  overflow: hidden;
 }
 
-.message-card {
-  width: min(760px, 100%);
-  padding: clamp(28px, 6vw, 65px);
-  border: 1px solid #FFFFFF90;
-  border-radius: 28px;
-  background: #FFFFFF25;
-  box-shadow: 0 20px 55px #5E477A30;
-  backdrop-filter: blur(8px);
+/* Envelope front */
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    #F8DDE6,
+    #DDA8B9
+  );
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
 }
 
-.message-card p:not(.eyebrow) {
+/* Envelope lower folds */
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E5AFC1;
+  clip-path: polygon(
+    0 100%,
+    0 35%,
+    50% 72%,
+    100% 35%,
+    100% 100%
+  );
+}
+
+/* Heart seal */
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-size: 34px;
+  color: #A85D7B;
+  text-shadow: 0 2px 5px rgba(100, 40, 60, 0.12);
+}
+
+/* ===================================
+   PART 10 — SECRET LETTER DESIGN
+   =================================== */
+
+.letter-paper {
+  position: relative;
+  width: min(100%, 620px);
+  box-sizing: border-box;
+  margin: 24px auto;
+  padding: 35px 30px;
+  background: #FFFDF7;
+  border: 1px solid #E4D9C2;
+  border-radius: 16px;
+  box-shadow:
+    0 12px 30px rgba(75, 70, 45, 0.10),
+    inset 0 0 30px rgba(220, 205, 170, 0.08);
+  text-align: left;
+}
+
+/* Delicate inner frame */
+
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(197, 164, 109, 0.28);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* Letter text */
+
+.letter-paper p {
+  position: relative;
+  z-index: 1;
+  color: var(--letter-text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.95;
+  margin: 18px 0;
+}
+
+/* Letter heading */
+
+.letter-paper h1,
+.letter-paper h2 {
+  color: var(--letter-heading);
+  text-align: center;
+}
+
+/* Decorative divider */
+
+.letter-divider {
+  text-align: center;
+  color: var(--champagne);
+  letter-spacing: 8px;
   margin: 22px 0;
 }
 
-/* CHAPTER ONE */
+/* ===================================
+   PART 11 — DELICATE DECORATIONS
+   =================================== */
 
-.chapter-screen {
-  background: linear-gradient(180deg, #F4EAF8, #E8D8F0, #F9EEF4);
-  color: var(--plum-text);
+.decorative-heart {
+  color: #C987A0;
+  opacity: 0.8;
+  animation: gentleFloat 4s ease-in-out infinite;
 }
 
-.chapter-screen > h2 {
-  color: var(--deep-lavender);
+.decorative-sparkle {
+  color: var(--champagne);
+  opacity: 0.75;
+  animation: sparkleGlow 3s ease-in-out infinite;
 }
 
-.memory-grid {
-  width: min(1050px, 100%);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin: 45px auto 20px;
+/* Floating movement */
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
 }
 
-.memory-card {
-  position: relative;
-  padding: 35px 25px;
-  border: 1px solid var(--sage-border);
-  border-radius: 24px;
-  background: var(--sage);
-  box-shadow: 0 12px 30px #86718A15;
-  transition: transform 0.3s, box-shadow 0.3s;
+/* Soft sparkle glow */
+
+@keyframes sparkleGlow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
-.memory-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 18px 35px #86718A25;
-}
+/* Subtle corner ornaments */
 
-.memory-card h3 {
-  margin: 15px 0;
-  font-size: 1.45rem;
-  color: var(--rose-brown);
-}
-
-.memory-card p {
-  font-size: 0.98rem;
-}
-
-.card-decoration {
-  display: block;
-  font-size: 2.5rem;
-  color: var(--soft-rose);
-}
-
-.scroll-hint {
-  margin-top: 35px;
-  color: var(--soft-rose);
-  letter-spacing: 2px;
-}
-
-/* FLOATING DECOR */
-
-.floating-decor {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.floating-decor span {
+.corner-decoration {
   position: absolute;
-  bottom: -60px;
-  color: #FFFFFF80;
-  font-size: 1.8rem;
-  animation: float-up 12s linear infinite;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 28px;
+  pointer-events: none;
 }
 
-.floating-decor span:nth-child(1) {
-  left: 10%;
-  animation-delay: 0s;
+.corner-decoration.top-left {
+  top: 18px;
+  left: 18px;
 }
 
-.floating-decor span:nth-child(2) {
-  left: 30%;
-  animation-delay: 3s;
+.corner-decoration.bottom-right {
+  bottom: 18px;
+  right: 18px;
 }
 
-.floating-decor span:nth-child(3) {
-  left: 55%;
-  animation-delay: 6s;
+/* ===================================
+   PART 12 — TRANSITIONS & ANIMATIONS
+   =================================== */
+
+.page-enter {
+  animation: pageFadeIn 900ms ease both;
 }
 
-.floating-decor span:nth-child(4) {
-  left: 75%;
-  animation-delay: 2s;
-}
-
-.floating-decor span:nth-child(5) {
-  left: 90%;
-  animation-delay: 8s;
-}
-
-@keyframes float-up {
-  0% {
-    transform: translateY(0) rotate(0);
+@keyframes pageFadeIn {
+  from {
     opacity: 0;
+    transform: translateY(18px);
   }
 
-  15% {
-    opacity: 0.8;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
 
-  85% {
-    opacity: 0.8;
-  }
+/* Soft panel appearance */
 
-  100% {
-    transform: translateY(-115vh) rotate(25deg);
+.wonderland-panel {
+  animation: panelAppear 850ms ease both;
+}
+
+@keyframes panelAppear {
+  from {
     opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
-/* FOOTER */
-
-footer {
-  padding: 25px 15px;
-  text-align: center;
-  background: #F8EFF5;
-  color: var(--plum-text);
-  font-size: 0.9rem;
-}
-
-/* MOBILE */
-
-@media (max-width: 760px) {
-  .screen {
-    padding: 55px 20px;
-  }
-
-  .memory-grid {
-    grid-template-columns: 1fr;
-    max-width: 440px;
-    gap: 18px;
-  }
-
-  .memory-card {
-    padding: 28px 22px;
-  }
-
-  .message-card {
-    padding: 30px 22px;
-  }
-
-  .primary-button {
-    max-width: 100%;
-  }
-}
-
-/* REDUCED MOTION ACCESSIBILITY */
+/* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -367,131 +607,82 @@ footer {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
-  }
-/* =========================================
-   ORIGINAL BIRTHDAY LETTER PAGE
-========================================= */
-
-.letter-page {
-  min-height: 100vh;
-  padding: 45px 18px;
-  background:
-    radial-gradient(circle at top left, #EADCF2, transparent 40%),
-    radial-gradient(circle at bottom right, #F4DCE8, transparent 40%),
-    linear-gradient(135deg, #F8EEF7, #E8D8F0, #F9E6EE);
-  color: #755F7D;
 }
 
-.letter-container {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
+/* ===================================
+   PART 13 — RESPONSIVE DESIGN
+   =================================== */
+
+* {
+  box-sizing: border-box;
 }
 
-.letter-card {
-  position: relative;
-  padding: clamp(25px, 6vw, 75px);
-  border: 1px solid #E6C9D9;
-  border-radius: 28px;
-  background: rgba(255, 250, 252, 0.96);
-  box-shadow:
-    0 20px 60px rgba(148, 114, 183, 0.18),
-    inset 0 0 35px rgba(227, 154, 184, 0.08);
-  text-align: center;
-  overflow-wrap: anywhere;
+html {
+  scroll-behavior: smooth;
 }
 
-.letter-card::before {
-  content: "♡";
-  position: absolute;
-  top: 15px;
-  left: 20px;
-  color: #D58DAA;
-  font-size: 1.8rem;
-  opacity: 0.7;
+body {
+  margin: 0;
+  min-width: 320px;
 }
 
-.letter-card::after {
-  content: "♡";
-  position: absolute;
-  bottom: 15px;
-  right: 20px;
-  color: #B79ACF;
-  font-size: 1.8rem;
-  opacity: 0.7;
-}
+/* Tablet and mobile screens */
 
-.letter-card h1 {
-  margin: 15px auto 25px;
-  color: #9472B7;
-  font-size: clamp(1.8rem, 6vw, 3.2rem);
-  line-height: 1.5;
-}
-
-.letter-card p {
-  margin: 25px 0;
-  font-size: clamp(1rem, 2.5vw, 1.15rem);
-  line-height: 2;
-  text-align: left;
-}
-
-.letter-top-decoration,
-.letter-bottom-decoration {
-  margin: 15px 0;
-  font-size: clamp(1.1rem, 4vw, 1.7rem);
-  letter-spacing: 4px;
-}
-
-.letter-divider {
-  margin: 30px 0;
-  color: #C995AE;
-  font-size: 1.3rem;
-  letter-spacing: 3px;
-}
-
-.letter-card .letter-closing {
-  margin-top: 35px;
-  color: #9472B7;
-  font-style: italic;
-  font-weight: bold;
-}
-
-.letter-card .primary-button {
-  display: inline-block;
-  margin-top: 30px;
-}
-
-.letter-page footer {
-  margin: 25px -18px -45px;
-  background: transparent;
-}
-
-/* MOBILE LETTER LAYOUT */
-
-@media (max-width: 600px) {
-  .letter-page {
-    padding: 22px 12px;
+@media (max-width: 768px) {
+  .wonderland-page {
+    padding: 22px 14px;
+    min-height: 100vh;
   }
 
-  .letter-card {
-    padding: 35px 22px;
-    border-radius: 20px;
+  .wonderland-panel {
+    padding: 30px 22px;
+    border-radius: 22px;
   }
 
-  .letter-card p {
-    line-height: 1.85;
+  .wonderland-panel h1 {
+    font-size: clamp(24px, 6vw, 34px);
   }
 
-  .letter-divider {
-    margin: 22px 0;
+  .wonderland-panel h2 {
+    font-size: clamp(20px, 5vw, 27px);
   }
 
-  .letter-page footer {
-    margin: 25px 0 0;
+  .wonderland-panel p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .envelope {
+    width: min(100%, 290px);
+  }
+
+  .letter-paper {
+    padding: 28px 22px;
+  }
+}
+
+/* Smaller phones */
+
+@media (max-width: 420px) {
+  .wonderland-panel {
+    padding: 25px 17px;
+  }
+
+  .wonderland-panel button {
+    max-width: 100%;
+    padding: 12px 20px;
+  }
+
+  .letter-paper {
+    padding: 24px 18px;
+  }
+
+  .page--welcome::before,
+  .page--envelope::before,
+  .page--birthday::before,
+  .page--letter::before {
+    font-size: 30px;
   }
 }
