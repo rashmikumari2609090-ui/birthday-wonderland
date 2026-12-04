@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,74 +29,76 @@
     <!-- PAGE 1 : WELCOME -->
     <section
       id="welcome"
-      class="screen welcome-screen"
+      class="wonderland-page page--welcome"
       aria-labelledby="welcome-title"
     >
 
-      <div class="welcome-ornaments" aria-hidden="true">
-        <span>✧</span>
-        <span>❀</span>
-      </div>
+      <div class="wonderland-panel">
 
-      <p class="eyebrow">A little surprise awaits</p>
+        <div class="welcome-ornaments" aria-hidden="true">
+          <span>✧</span>
+          <span>❀</span>
+        </div>
 
-      <h1 id="welcome-title">
-        Welcome to<br>
-        Birthday Wonderland
-      </h1>
+        <p class="eyebrow">A little surprise awaits</p>
 
-      <p class="subtitle">
-        A tiny world filled with love, memories and magic.
-      </p>
+        <h1 id="welcome-title">
+          Welcome to<br>
+          Birthday Wonderland
+        </h1>
 
-      <div class="envelope-wrapper">
+        <p class="subtitle">
+          A tiny world filled with love, memories and magic.
+        </p>
+
+        <div class="envelope-wrapper">
+
+          <button
+            id="envelope-button"
+            class="envelope"
+            type="button"
+            aria-label="Open your birthday surprise"
+          >
+
+            <span class="envelope-flap" aria-hidden="true"></span>
+
+            <span class="envelope-heart" aria-hidden="true">
+              ♡
+            </span>
+
+            <span class="envelope-label">
+              Open me
+            </span>
+
+          </button>
+
+        </div>
+
+        <p id="welcome-message" class="welcome-message">
+          Something special has been made just for you.
+        </p>
 
         <button
-          id="envelope-button"
-          class="envelope"
+          id="begin-button"
           type="button"
-          aria-label="Open your birthday surprise"
+          hidden
         >
-
-          <span class="envelope-flap" aria-hidden="true"></span>
-
-          <span class="envelope-heart" aria-hidden="true">
-            ♡
-          </span>
-
-          <span class="envelope-label">
-            Open me
-          </span>
-
+          ✨ Let the adventure begin ✨
         </button>
 
       </div>
-
-      <p id="welcome-message" class="welcome-message">
-        Something special has been made just for you.
-      </p>
-
-      <button
-        id="begin-button"
-        class="primary-button"
-        type="button"
-        hidden
-      >
-        ✨ Let the adventure begin ✨
-      </button>
-
     </section>
 
 
     <!-- PAGE 2 : ENVELOPE REVEAL -->
     <section
       id="envelope-reveal"
-      class="screen envelope-screen"
+      class="wonderland-page page--envelope"
       aria-labelledby="envelope-title"
       hidden
     >
 
-      <div class="envelope-card">
+      <div class="wonderland-panel">
 
         <div class="envelope-decoration" aria-hidden="true">
           ♡
@@ -116,7 +119,6 @@
 
         <button
           id="reveal-birthday-button"
-          class="primary-button"
           type="button"
         >
           💗 Open your surprise 💗
@@ -130,14 +132,15 @@
     <!-- PAGE 3 : BIRTHDAY GREETING -->
     <section
       id="birthday-message"
-      class="screen message-screen"
+      class="wonderland-page page--birthday"
       aria-labelledby="birthday-title"
       hidden
     >
 
-      <div class="message-card">
+      <div class="wonderland-panel">
 
-        <div class="birthday-decoration" aria-hidden="true">
+        <div class="birthday-decoration decorative-sparkle"
+             aria-hidden="true">
           ✦ 🎂 ✦
         </div>
 
@@ -162,7 +165,6 @@
 
         <button
           id="continue-button"
-          class="primary-button"
           type="button"
         >
           ✨ Let the adventure begin ✨
@@ -176,14 +178,15 @@
     <!-- PAGE 4 : SECRET BIRTHDAY LETTER -->
     <section
       id="secret-letter"
-      class="screen letter-screen"
+      class="wonderland-page page--letter"
       aria-labelledby="letter-title"
       hidden
     >
 
-      <div class="letter-card">
+      <div class="wonderland-panel">
 
-        <div class="letter-ornament" aria-hidden="true">
+        <div class="letter-ornament decorative-heart"
+             aria-hidden="true">
           ❀ ♡ ❀
         </div>
 
@@ -199,65 +202,69 @@
           ✧ ── ♡ ── ✧
         </div>
 
-        <div class="letter-content">
+        <div class="letter-paper">
 
-          <p>
-            🎀💗 Happy Birthday, My Love! 🎂🧸
-          </p>
+          <div class="letter-content">
 
-          <p>
-            💌 Happy Birthday to the boy who makes my world
-            brighter, my heart happier, and my ordinary days
-            feel a little more magical. You have such a special
-            place in my heart, and I'm so grateful for all the
-            happiness you bring into my life. 🥹💕✨
-          </p>
+            <p>
+              🎀💗 Happy Birthday, My Love! 🎂🧸
+            </p>
 
-          <p>
-            🌷 If I could give you one thing in this world,
-            it would be the ability to see yourself through my
-            eyes. Then you'd understand just how special you
-            are to me, how much your happiness matters, and
-            why your smile means so much. 🦋💗
-          </p>
+            <p>
+              💌 Happy Birthday to the boy who makes my world
+              brighter, my heart happier, and my ordinary days
+              feel a little more magical. You have such a special
+              place in my heart, and I'm so grateful for all the
+              happiness you bring into my life. 🥹💕✨
+            </p>
 
-          <p>
-            🌙 On your special day, I wish you endless happiness,
-            beautiful memories, peaceful days, success in
-            everything you dream of, and a thousand little
-            reasons to smile. May life be gentle with your heart
-            and bring you more beautiful things than you ever
-            imagined. 🎁🌟
-          </p>
+            <p>
+              🌷 If I could give you one thing in this world,
+              it would be the ability to see yourself through my
+              eyes. Then you'd understand just how special you
+              are to me, how much your happiness matters, and
+              why your smile means so much. 🦋💗
+            </p>
 
-          <p>
-            🧸 No matter how much time passes or how much life
-            changes, I hope you never forget that you deserve
-            to be loved, appreciated, celebrated, and reminded
-            of how wonderful you are. Today is all about you,
-            your dreams, your smile, and the amazing person
-            you are. 💐💌
-          </p>
+            <p>
+              🌙 On your special day, I wish you endless happiness,
+              beautiful memories, peaceful days, success in
+              everything you dream of, and a thousand little
+              reasons to smile. May life be gentle with your heart
+              and bring you more beautiful things than you ever
+              imagined. 🎁🌟
+            </p>
 
-          <p>
-            🎂💞 Happy Birthday once again, my favourite person!
-            I hope your day is filled with love, laughter,
-            surprises, and all the little things that make you
-            happy. If I could, I'd wrap the whole universe in
-            a little bow and give it to you, because you deserve
-            a world full of beautiful things. 🎀🌎✨
-          </p>
+            <p>
+              🧸 No matter how much time passes or how much life
+              changes, I hope you never forget that you deserve
+              to be loved, appreciated, celebrated, and reminded
+              of how wonderful you are. Today is all about you,
+              your dreams, your smile, and the amazing person
+              you are. 💐💌
+            </p>
 
-          <p>
-            You make life feel a little more magical.
-            I hope this year gives you a million reasons
-            to smile. 💗🧸🌷
-          </p>
+            <p>
+              🎂💞 Happy Birthday once again, my favourite person!
+              I hope your day is filled with love, laughter,
+              surprises, and all the little things that make you
+              happy. If I could, I'd wrap the whole universe in
+              a little bow and give it to you, because you deserve
+              a world full of beautiful things. 🎀🌎✨
+            </p>
 
-          <p>
-            Forever sending you the biggest birthday hugs
-            and all the sweetest wishes. 🎂💋🎀
-          </p>
+            <p>
+              You make life feel a little more magical.
+              I hope this year gives you a million reasons
+              to smile. 💗🧸🌷
+            </p>
+
+            <p>
+              Forever sending you the biggest birthday hugs
+              and all the sweetest wishes. 🎂💋🎀
+            </p>
+
+          </div>
 
         </div>
 
@@ -280,4 +287,5 @@
   </footer>
 
 </body>
-</html>
+  </html>
+  
