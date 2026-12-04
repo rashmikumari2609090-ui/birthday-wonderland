@@ -690,3 +690,286 @@ body {
 [hidden] {
   display: none !important;
 }
+
+
+/* =========================================
+   PART 14 — HTML COMPATIBILITY & FINAL FIXES
+========================================= */
+
+/* FLOATING DECORATIONS */
+
+.floating-decor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-decor span {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 25px;
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.floating-decor span:nth-child(1) {
+  top: 12%;
+  left: 8%;
+}
+
+.floating-decor span:nth-child(2) {
+  top: 24%;
+  right: 9%;
+  animation-delay: 1s;
+}
+
+.floating-decor span:nth-child(3) {
+  top: 65%;
+  left: 7%;
+  animation-delay: 2s;
+}
+
+.floating-decor span:nth-child(4) {
+  bottom: 12%;
+  right: 12%;
+  animation-delay: 1.5s;
+}
+
+.floating-decor span:nth-child(5) {
+  top: 48%;
+  right: 5%;
+  animation-delay: 2.5s;
+}
+
+/* KEEP PAGE CONTENT ABOVE DECORATIONS */
+
+#birthday-wonderland,
+.letter-container,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ENVELOPE BUTTON FIX */
+
+.page--welcome .envelope {
+  display: block;
+  border: none;
+  padding: 0;
+  width: min(100%, 320px);
+  aspect-ratio: 1.5 / 1;
+  background: #E9B9C9;
+  color: #A85D7B;
+  cursor: pointer;
+  perspective: 700px;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 65%;
+  background: linear-gradient(145deg, #F8DDE6, #DDA8B9);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 700ms ease;
+  z-index: 3;
+}
+
+.envelope-heart,
+.envelope-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.envelope-heart {
+  top: 37%;
+  font-size: 34px;
+  color: #A85D7B;
+}
+
+.envelope-label {
+  bottom: 12%;
+  font-size: 14px;
+  font-weight: 600;
+  color: #854C66;
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope:focus-visible,
+.wonderland-panel button:focus-visible,
+.primary-button:focus-visible {
+  outline: 3px solid var(--champagne);
+  outline-offset: 4px;
+}
+
+/* LETTER PAGE BACKGROUND */
+
+body.letter-page {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 15%,
+      rgba(255,255,255,0.25), transparent 28%),
+    radial-gradient(circle at 88% 85%,
+      rgba(220,225,200,0.20), transparent 30%),
+    var(--letter-bg);
+  color: var(--letter-text);
+}
+
+/* LETTER CONTAINER */
+
+.letter-container {
+  width: 100%;
+  min-height: calc(100vh - 65px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+}
+
+/* LETTER CARD */
+
+.letter-card {
+  position: relative;
+  width: min(100%, 760px);
+  box-sizing: border-box;
+  padding: 42px 38px;
+  background: var(--letter-panel);
+  border: 1px solid var(--letter-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: panelAppear 850ms ease both;
+}
+
+.letter-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(197, 164, 109, 0.28);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+/* LETTER DECORATIONS */
+
+.letter-top-decoration,
+.letter-bottom-decoration {
+  position: relative;
+  z-index: 1;
+  color: var(--champagne);
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin: 12px 0 24px;
+}
+
+.letter-bottom-decoration {
+  margin: 28px 0 8px;
+}
+
+.letter-card h1 {
+  position: relative;
+  z-index: 1;
+  color: var(--letter-heading);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.4;
+  margin: 20px 0;
+}
+
+.letter-card p {
+  position: relative;
+  z-index: 1;
+  color: var(--letter-text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 2;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.letter-card .letter-closing {
+  text-align: center;
+  color: var(--letter-heading);
+  font-weight: 600;
+}
+
+.letter-divider {
+  position: relative;
+  z-index: 1;
+}
+
+/* RETURN BUTTON — LINK */
+
+.primary-button {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 18px auto;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--letter-button);
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(70, 45, 70, 0.12);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(70, 45, 70, 0.16);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--soft-white);
+  font-size: 13px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+  .letter-container {
+    padding: 24px 14px;
+    align-items: flex-start;
+  }
+
+  .letter-card {
+    padding: 32px 24px;
+  }
+
+  .letter-card p {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
+
+@media (max-width: 420px) {
+  .letter-card {
+    padding: 27px 19px;
+  }
+
+  .letter-card h1 {
+    font-size: 25px;
+  }
+
+  .letter-top-decoration,
+  .letter-bottom-decoration {
+    font-size: 18px;
+  }
+     }
+     
