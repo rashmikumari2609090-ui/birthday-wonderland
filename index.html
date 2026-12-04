@@ -1,11 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#D9B5C8">
-  <meta name="description" content="A little world made with love.">
+  <meta name="theme-color" content="#81709D">
+  <meta name="description" content="A little birthday world made with love.">
+
   <title>💗 A Little World Made for You 💗</title>
 
   <link rel="stylesheet" href="style.css">
@@ -13,6 +13,8 @@
 </head>
 
 <body>
+
+  <!-- FLOATING DECORATIONS -->
   <div class="floating-decor" aria-hidden="true">
     <span>♡</span>
     <span>୨୧</span>
@@ -21,49 +23,136 @@
     <span>🎀</span>
   </div>
 
-  <main>
-    <!-- Welcome Screen -->
-    <section id="welcome" class="screen welcome-screen">
+  <main id="birthday-wonderland">
+
+    <!-- PAGE 1 : WELCOME -->
+    <section
+      id="welcome"
+      class="screen welcome-screen"
+      aria-labelledby="welcome-title"
+    >
+
+      <div class="welcome-ornaments" aria-hidden="true">
+        <span>✧</span>
+        <span>❀</span>
+      </div>
+
       <p class="eyebrow">A little surprise awaits</p>
 
-      <h1>Welcome to<br>Birthday Wonderland</h1>
+      <h1 id="welcome-title">
+        Welcome to<br>
+        Birthday Wonderland
+      </h1>
 
       <p class="subtitle">
         A tiny world filled with love, memories and magic.
       </p>
 
       <div class="envelope-wrapper">
+
         <button
           id="envelope-button"
           class="envelope"
-          aria-label="Open your birthday surprise"
           type="button"
+          aria-label="Open your birthday surprise"
         >
-          <span class="envelope-heart">♡</span>
-          <span class="envelope-label">Open me</span>
+
+          <span class="envelope-flap" aria-hidden="true"></span>
+
+          <span class="envelope-heart" aria-hidden="true">
+            ♡
+          </span>
+
+          <span class="envelope-label">
+            Open me
+          </span>
+
         </button>
+
       </div>
 
       <p id="welcome-message" class="welcome-message">
         Something special has been made just for you.
       </p>
 
-      <button id="begin-button" class="primary-button" type="button" hidden>
+      <button
+        id="begin-button"
+        class="primary-button"
+        type="button"
+        hidden
+      >
         ✨ Let the adventure begin ✨
       </button>
+
     </section>
 
-    <!-- Birthday Message -->
-    <section id="birthday-message" class="screen message-screen" hidden>
-      <div class="message-card">
-        <p class="eyebrow">A little note before we begin</p>
 
-        <h2>Happy Birthday! 💗</h2>
+    <!-- PAGE 2 : ENVELOPE REVEAL -->
+    <section
+      id="envelope-reveal"
+      class="screen envelope-screen"
+      aria-labelledby="envelope-title"
+      hidden
+    >
+
+      <div class="envelope-card">
+
+        <div class="envelope-decoration" aria-hidden="true">
+          ♡
+        </div>
+
+        <p class="eyebrow">
+          A little something for you
+        </p>
+
+        <h2 id="envelope-title">
+          A Special Surprise 💌
+        </h2>
 
         <p>
-          Today is a celebration of you, of all the little things
-          that make life sweeter, and of the beautiful memories
-          waiting to be made.
+          Every little detail here was made to bring
+          a smile to your face.
+        </p>
+
+        <button
+          id="reveal-birthday-button"
+          class="primary-button"
+          type="button"
+        >
+          💗 Open your surprise 💗
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- PAGE 3 : BIRTHDAY GREETING -->
+    <section
+      id="birthday-message"
+      class="screen message-screen"
+      aria-labelledby="birthday-title"
+      hidden
+    >
+
+      <div class="message-card">
+
+        <div class="birthday-decoration" aria-hidden="true">
+          ✦ 🎂 ✦
+        </div>
+
+        <p class="eyebrow">
+          A little note before we begin
+        </p>
+
+        <h2 id="birthday-title">
+          Happy Birthday! 💗
+        </h2>
+
+        <p>
+          Today is a celebration of you, of all the little
+          things that make life sweeter, and of the beautiful
+          memories waiting to be made.
         </p>
 
         <p>
@@ -71,53 +160,124 @@
           Take your time and enjoy every page.
         </p>
 
-        <button id="continue-button" class="primary-button" type="button">
+        <button
+          id="continue-button"
+          class="primary-button"
+          type="button"
+        >
           ✨ Let the adventure begin ✨
         </button>
-      </div>
-    </section>
 
-    <!-- Chapter One -->
-    <section id="chapter-one" class="screen chapter-screen" hidden>
-      <p class="eyebrow">Chapter One</p>
-
-      <h2>A Little Journey</h2>
-
-      <p class="subtitle">
-        Some of the sweetest things are found in the smallest moments.
-      </p>
-
-      <div class="memory-grid">
-        <article class="memory-card">
-          <span class="card-decoration">♡</span>
-          <h3>Little Moments</h3>
-          <p>The tiny things that make ordinary days special.</p>
-        </article>
-
-        <article class="memory-card">
-          <span class="card-decoration">✧</span>
-          <h3>Sweet Memories</h3>
-          <p>Moments worth keeping close to the heart.</p>
-        </article>
-
-        <article class="memory-card">
-          <span class="card-decoration">୨୧</span>
-          <h3>More to Come</h3>
-          <p>A reminder that there are still lovely memories ahead.</p>
-        </article>
       </div>
 
-      <p class="scroll-hint">♡ Keep scrolling ♡</p>
-
-      <button id="turn-page-button" class="primary-button" type="button">
-        ✨ Turn the page ✨
-      </button>
     </section>
+
+
+    <!-- PAGE 4 : SECRET BIRTHDAY LETTER -->
+    <section
+      id="secret-letter"
+      class="screen letter-screen"
+      aria-labelledby="letter-title"
+      hidden
+    >
+
+      <div class="letter-card">
+
+        <div class="letter-ornament" aria-hidden="true">
+          ❀ ♡ ❀
+        </div>
+
+        <p class="eyebrow">
+          A little piece of my heart
+        </p>
+
+        <h2 id="letter-title">
+          A Letter Just for You 💌
+        </h2>
+
+        <div class="letter-divider" aria-hidden="true">
+          ✧ ── ♡ ── ✧
+        </div>
+
+        <div class="letter-content">
+
+          <p>
+            🎀💗 Happy Birthday, My Love! 🎂🧸
+          </p>
+
+          <p>
+            💌 Happy Birthday to the boy who makes my world
+            brighter, my heart happier, and my ordinary days
+            feel a little more magical. You have such a special
+            place in my heart, and I'm so grateful for all the
+            happiness you bring into my life. 🥹💕✨
+          </p>
+
+          <p>
+            🌷 If I could give you one thing in this world,
+            it would be the ability to see yourself through my
+            eyes. Then you'd understand just how special you
+            are to me, how much your happiness matters, and
+            why your smile means so much. 🦋💗
+          </p>
+
+          <p>
+            🌙 On your special day, I wish you endless happiness,
+            beautiful memories, peaceful days, success in
+            everything you dream of, and a thousand little
+            reasons to smile. May life be gentle with your heart
+            and bring you more beautiful things than you ever
+            imagined. 🎁🌟
+          </p>
+
+          <p>
+            🧸 No matter how much time passes or how much life
+            changes, I hope you never forget that you deserve
+            to be loved, appreciated, celebrated, and reminded
+            of how wonderful you are. Today is all about you,
+            your dreams, your smile, and the amazing person
+            you are. 💐💌
+          </p>
+
+          <p>
+            🎂💞 Happy Birthday once again, my favourite person!
+            I hope your day is filled with love, laughter,
+            surprises, and all the little things that make you
+            happy. If I could, I'd wrap the whole universe in
+            a little bow and give it to you, because you deserve
+            a world full of beautiful things. 🎀🌎✨
+          </p>
+
+          <p>
+            You make life feel a little more magical.
+            I hope this year gives you a million reasons
+            to smile. 💗🧸🌷
+          </p>
+
+          <p>
+            Forever sending you the biggest birthday hugs
+            and all the sweetest wishes. 🎂💋🎀
+          </p>
+
+        </div>
+
+        <div class="letter-ending" aria-hidden="true">
+          ♡ With lots of love ♡
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
+
+  <!-- FOOTER -->
   <footer>
-    <p>Made with love, just for this little celebration ♡</p>
+    <p>
+      Made with love, just for this little celebration ♡
+    </p>
   </footer>
+
 </body>
-  </html>
-  
+</html>
