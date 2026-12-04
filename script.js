@@ -1,3 +1,4 @@
+
 /* =========================================
    BIRTHDAY WONDERLAND
    Four-Screen Navigation
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const welcomeMessage = document.getElementById("welcome-message");
 
   function showScreen(screen) {
+
     const screens = [
       welcomeSection,
       envelopeSection,
@@ -28,20 +30,29 @@ document.addEventListener("DOMContentLoaded", () => {
     screens.forEach(section => {
       if (section) {
         section.hidden = section !== screen;
+        section.classList.remove("page-enter");
       }
     });
 
     if (screen) {
-      screen.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+
+      // Restart entrance animation
+      void screen.offsetWidth;
+
+      screen.classList.add("page-enter");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
       });
+
     }
   }
 
   // PAGE 1 — OPEN ENVELOPE
 
   if (envelopeButton) {
+
     envelopeButton.addEventListener("click", () => {
 
       envelopeButton.classList.add("opened");
@@ -62,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
     });
+
   }
 
   // PAGE 1 → PAGE 2
